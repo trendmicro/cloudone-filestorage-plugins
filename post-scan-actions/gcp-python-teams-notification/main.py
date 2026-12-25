@@ -23,13 +23,13 @@ def main(event, context):
 
     try:
 
-        logging.info('Context: {context}')
-        logging.info('Event: {event}')
+        logging.info(f'Context: {context}')
+        logging.info(f'Event: {event}')
         base64_data = event.get('data', '')
         base64_bytes = base64_data.encode('ascii')
         message_bytes = base64.b64decode(base64_bytes)
         message = json.loads(message_bytes.decode('ascii'))
-        logging.info('Message: {message}')
+        logging.info(f'Message: {message}')
 
         url = os.environ['TEAMS_URL']
 
